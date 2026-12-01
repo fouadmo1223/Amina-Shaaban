@@ -31,5 +31,13 @@ App.config = {
     sfx: true            // gentle synthesized sound effects
   },
 
-  candles: 5
+  candles: 5,
+
+
+  /* «هدية مستخبية» — scratch-card coupons, revealed one after another */
+  coupons: [
+    { label: 'كوبون مفتوح', title: 'يوم كامل ليكي', text: 'إحنا نطبخ ونرتّب ونعمل كل حاجة… وإنتِ عليكي بس ترتاحي وتتدلعي.' },
+    { label: 'كوبون خروجة', title: 'خروجة على ذوقك', text: 'المكان اللي تختاريه، والأكل اللي تحبيه، والحساب علينا.' },
+    { label: 'كوبون حضن', title: 'حضن مفتوح في أي وقت', text: 'من غير ميعاد ومن غير سبب… كل ما تحتاجيه هتلاقينا.' }
+  ]
 };

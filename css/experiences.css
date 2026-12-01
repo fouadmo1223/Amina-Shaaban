@@ -1,0 +1,52 @@
+/* =========================================================
+   experiences.css — the two extra interactive scenes:
+   «كوبونات الدلع» (scratch card)
+   ========================================================= */
+
+/* ================= HIDDEN GIFT — scratch card ================= */
+.sec--gift {
+  background:
+    radial-gradient(70% 50% at 50% 62%, rgba(226,196,138,.35), transparent 70%),
+    radial-gradient(120% 80% at 20% 0%, #fffdf8 0%, var(--paper) 55%, #ead6b4 100%);
+  color: var(--ink);
+  text-align: center;
+}
+.gift__inner { display: flex; flex-direction: column; align-items: center; }
+.scratch-wrap { width: min(90vw, 440px); margin-top: var(--sp-4); perspective: 1200px; }
+.scratch {
+  position: relative; width: 100%; aspect-ratio: 1.55; border-radius: 22px; overflow: hidden; isolation: isolate;
+  box-shadow: 0 34px 70px -28px rgba(69,27,42,.55), 0 0 0 1px rgba(198,164,106,.45);
+  background: linear-gradient(150deg, #5e2639, #3a1826 70%);
+  transform-style: preserve-3d;
+}
+.scratch__prize {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .35rem; padding: 1.4rem 1.6rem; color: var(--ivory);
+  background:
+    radial-gradient(90% 70% at 50% 40%, rgba(226,196,138,.22), transparent 70%),
+    linear-gradient(150deg, #6b2b3f, #3a1826 75%);
+}
+.scratch__prize::before { content: ""; position: absolute; inset: .7rem; border: 1px dashed rgba(232,210,168,.45); border-radius: 14px; pointer-events: none; }
+.prize__label { font-size: var(--fs-xs); font-weight: 500; color: var(--gold-2); padding: .2rem .9rem; border-radius: 999px; border: 1px solid rgba(232,210,168,.4); }
+.prize__stamp { position: absolute; top: 1.1rem; inset-inline-start: 1.1rem; width: 2.8rem; height: 2.8rem; color: var(--gold); opacity: .7; transform: rotate(-12deg); }
+.prize__title { font-family: var(--f-script); font-weight: 700; font-size: clamp(1.9rem, 1.3rem + 3vw, 2.8rem); line-height: 1.45; background: var(--gold-grad); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.prize__text { font-weight: 300; font-size: var(--fs-sm); line-height: 1.75; color: var(--champagne); max-width: 22rem; }
+.prize__foot { margin-top: .4rem; font-size: .72rem; color: var(--gold); opacity: .8; }
+.scratch__foil { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; touch-action: none; cursor: grab; border-radius: inherit; }
+.scratch__foil:active { cursor: grabbing; }
+.has-cursor .scratch__foil { cursor: none; }
+.scratch.is-revealed .scratch__foil { pointer-events: none; }
+.gift__actions { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: var(--sp-4); }
+.gift__progress { position: relative; width: min(60vw, 14rem); height: 3px; border-radius: 3px; background: rgba(154,118,66,.25); overflow: hidden; }
+.gift__progress i { position: absolute; inset: 0; background: linear-gradient(90deg, #b38b4d, #e9cf95); transform-origin: right; transform: scaleX(0); }
+.btn--dark { color: var(--burgundy); border-color: rgba(69,27,42,.35); background: rgba(69,27,42,.04); }
+.btn--dark::before { background: var(--burgundy); }
+.btn--dark:hover { color: var(--ivory); }
+
+@media (min-width: 1024px) {
+  .gift__inner { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; align-items: center; text-align: start; }
+  .gift__inner > .eyebrow, .gift__inner > .sec__title, .gift__inner > .sec__lead, .gift__inner > .gift__actions { grid-column: 1; }
+  .gift__inner > .scratch-wrap { grid-column: 2; grid-row: 1 / span 4; justify-self: center; margin-top: 0; }
+  .gift__actions { align-items: flex-start; }
+}
+

@@ -21,7 +21,7 @@
     on(window, 'pointerdown', () => root.classList.add('is-down'));
     on(window, 'pointerup', () => root.classList.remove('is-down'));
     on(document, 'pointerover', (e) => {
-      root.classList.toggle('is-hover', !!e.target.closest('a, button, [role="button"], .memcard, .candle'));
+      root.classList.toggle('is-hover', !!e.target.closest('a, button, [role="button"], .memcard, .candle, .scratch__foil, .lanterns__stage'));
     });
     on(document, 'pointerleave', () => gsap.to(root, { autoAlpha: 0, duration: .3 }));
     on(document, 'pointerenter', () => gsap.to(root, { autoAlpha: 1, duration: .3 }));

@@ -120,6 +120,7 @@
         case 'wish': [783.99, 987.77, 1174.66, 1567.98, 1975.53, 2349.3].forEach((f, i) => tone(f, i * .07, 1.4, 'triangle', .07)); break;
         case 'paper': noise(0, .25, 2500, 1.2, .2); noise(.18, .3, 1800, 1, .15); break;
         case 'tap': tone(1318.5, 0, .35, 'sine', .06); break;
+        case 'scratch': noise(0, .09, 3200, .9, .06); break;
       }
     }
   };
