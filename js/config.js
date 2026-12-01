@@ -5,6 +5,7 @@
 window.App = window.App || {};
 App.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 App.isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+App.lite = App.isTouch || window.innerWidth < 1024; // lighter effects for phones & tablets
 
 App.config = {
   name: 'أمينة شعبان',

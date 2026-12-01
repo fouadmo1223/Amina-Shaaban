@@ -83,3 +83,21 @@
 .is-reduced .rcard, .is-reduced .reasons__intro { width: 100%; min-height: 0; }
 .is-reduced .rcard__icon { margin-top: 4rem; }
 .is-reduced .reasons__progress, .is-reduced .reasons__swipe { display: none; }
+
+/* ---------- Performance on phones & tablets ----------
+   Text with background-clip + filter repaints every frame when animated,
+   SVG-internal animations repaint the whole SVG, and backdrop blur on
+   moving cards is expensive on mobile GPUs. Keep the look, drop the cost. */
+@media (max-width: 1023px), (hover: none) {
+  .grain { display: none; }
+  .intro__name, .hero__name, .finale__love, .cake__msg-text { filter: none; }
+  .hero__name > span, .finale__love > span, .intro__name > span, .cake__msg-text > span { animation: none; background-position: 40% 50%; }
+  .bloom, .arch__stars circle, .arch__ring--2 { animation: none; }
+  .rcard { backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(160deg, #5a2a3a, #3a1a27); }
+  .rcard:nth-child(odd) { background: linear-gradient(160deg, #6a3444, #3e1c29); }
+  .rcard::before { display: none; }
+  .lb__backdrop, .btn--ghost, .cake__msg-sub { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .lb__backdrop { background: rgba(18,6,11,.96); }
+  .hd { filter: none; }
+  .deco { will-change: auto; }
+}

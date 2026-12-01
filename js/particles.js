@@ -25,11 +25,13 @@
 
     resize() {
       const mobile = window.innerWidth < 768;
-      this.dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
-      this.w = window.innerWidth; this.h = window.innerHeight;
+      // phones: the address bar resizes the viewport while scrolling — ignore height-only changes
+      if (this.w === window.innerWidth && this.canvas.width && App.isTouch) return;
+      this.dpr = Math.min(window.devicePixelRatio || 1, App.lite ? 1 : 2);
+      this.w = window.innerWidth; this.h = App.isTouch ? Math.max(window.innerHeight, screen.height || 0) : window.innerHeight;
       this.canvas.width = this.w * this.dpr; this.canvas.height = this.h * this.dpr;
       this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-      const target = App.reduced ? 0 : (mobile ? 34 : 70);
+      const target = App.reduced ? 0 : (mobile ? 22 : 70);
       while (this.dust.length < target) this.dust.push(this.makeDust(true));
       this.dust.length = target;
     },

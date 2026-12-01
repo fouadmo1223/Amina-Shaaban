@@ -55,7 +55,7 @@
           App.fx.burst(x, r.top + r.height * rand(.35, .65), { count: 3, power: 2.2 });
         } : null
       });
-    tl.fromTo(el, { filter: 'blur(6px)' }, { filter: 'blur(0px)', duration: duration * .6, ease: 'power2.out', clearProps: 'filter' }, 0);
+    if (!App.lite) tl.fromTo(el, { filter: 'blur(6px)' }, { filter: 'blur(0px)', duration: duration * .6, ease: 'power2.out', clearProps: 'filter' }, 0);
     return tl;
   };
 
@@ -165,17 +165,17 @@
 
   A.introPlay = function () {
     if (App.reduced) return gsap.timeline();
-    const tl = gsap.timeline({ delay: .4 });
+    const tl = gsap.timeline({ delay: .15 });
     tl.add(() => App.fx.ambient(true))
-      .to('.intro__glow', { scale: 1, autoAlpha: 1, duration: 2.6, ease: 'power2.out' })
-      .fromTo('.intro__beam', { autoAlpha: 0, xPercent: -35 }, { autoAlpha: 1, xPercent: 35, duration: 3.4, ease: 'sine.inOut' }, .3)
-      .to('.intro__beam', { autoAlpha: 0, duration: 1.2 }, '>-1')
-      .to('.intro__eyebrow', { autoAlpha: .85, y: 0, duration: 1.1, ease: 'power3.out' }, .7)
-      .add(A.stepReveal('.intro__name', 2.1, true), 1.1)
-      .to('.intro__flourish', { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 2.9)
-      .to('.intro__sub', { autoAlpha: 1, y: 0, duration: 1.2, ease: 'power3.out' }, 3.1)
-      .add(A.drawHeart('.intro__sub .hd', { duration: 1.3, small: true }), 3.6)
-      .to('[data-intro="btn"]', { autoAlpha: 1, y: 0, scale: 1, duration: 1.2, ease: 'expo.out' }, 3.6);
+      .to('.intro__glow', { scale: 1, autoAlpha: 1, duration: 2.2, ease: 'power2.out' })
+      .fromTo('.intro__beam', { autoAlpha: 0, xPercent: -35 }, { autoAlpha: 1, xPercent: 35, duration: 2.8, ease: 'sine.inOut' }, .2)
+      .to('.intro__beam', { autoAlpha: 0, duration: 1 }, '>-1')
+      .to('.intro__eyebrow', { autoAlpha: .85, y: 0, duration: 1, ease: 'power3.out' }, .4)
+      .add(A.stepReveal('.intro__name', 1.6, true), .7)
+      .to('.intro__flourish', { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out' }, 2.1)
+      .to('.intro__sub', { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out' }, 2.25)
+      .add(A.drawHeart('.intro__sub .hd', { duration: 1.1, small: true }), 2.6)
+      .to('[data-intro="btn"]', { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, ease: 'expo.out' }, 2.7);
     return tl;
   };
 
@@ -289,17 +289,22 @@
     const setRot = cards.map(c => gsap.quickSetter(c, 'rotation', 'deg'));
     const setY = cards.map(c => gsap.quickSetter(c, 'y', 'px'));
     const dist = () => Math.max(0, track.offsetWidth - pin.clientWidth);
+    let centers = [];
+    const measure = () => {
+      const x = gsap.getProperty(track, 'x');
+      centers = cards.map(c => { const r = c.getBoundingClientRect(); return r.left + r.width / 2 - x; });
+    };
 
     const update = () => {
-      const vw = window.innerWidth;
-      const rects = cards.map(c => c.getBoundingClientRect());
-      rects.forEach((r, i) => {
-        const d = gsap.utils.clamp(-1.2, 1.2, (r.left + r.width / 2 - vw / 2) / vw);
+      const vw = window.innerWidth, x = gsap.getProperty(track, 'x');
+      for (let i = 0; i < cards.length; i++) {
+        const d = gsap.utils.clamp(-1.2, 1.2, (centers[i] + x - vw / 2) / vw);
         setRot[i](d * -7);
         setY[i](Math.abs(d) * 46);
-        cards[i].style.opacity = 1 - Math.min(Math.abs(d) * .55, .55);
-      });
+        setO[i](1 - Math.min(Math.abs(d) * .55, .55));
+      }
     };
+    const setO = cards.map(c => gsap.quickSetter(c, 'opacity'));
 
     gsap.to(track, {
       x: () => dist(), ease: 'none',
@@ -307,11 +312,11 @@
         trigger: pin, start: 'top top', end: () => '+=' + dist(),
         pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
         onUpdate: (self) => { gsap.set(bar, { scaleX: self.progress }); },
-        onRefresh: update
+        onRefresh: () => { measure(); update(); }
       },
       onUpdate: update
     });
-    update();
+    measure(); update();
 
     // intro text of the section
     gsap.fromTo('.reasons__intro > *', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: .12, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: pin, start: 'top 70%', once: true } });
@@ -341,7 +346,7 @@
       }, 5.4)
       .to(['#toTop', '.finale__credit'], { autoAlpha: 1, y: 0, stagger: .15, duration: 1, ease: 'power3.out' }, 5.4);
 
-    gsap.to('.finale__glow', { scale: 1.15, opacity: .8, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    if (!App.lite) gsap.to('.finale__glow', { scale: 1.15, opacity: .8, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     gsap.to('.deco--d', { rotate: 40, ease: 'none', scrollTrigger: { trigger: '.finale', start: 'top bottom', end: 'bottom bottom', scrub: true } });
     gsap.to('.deco--e', { rotate: -40, ease: 'none', scrollTrigger: { trigger: '.finale', start: 'top bottom', end: 'bottom bottom', scrub: true } });
   };
