@@ -63,8 +63,9 @@
     <li><a href="#reasons" data-nav><i>٠٤</i><span>إنتِ مميزة ليه</span></a></li>
     <li><a href="#gift" data-nav><i>٠٥</i><span>كوبونات الدلع</span></a></li>
     <li><a href="#surprise" data-nav><i>٠٦</i><span>مفاجأة عيد الميلاد</span></a></li>
-    <li><a href="#letter" data-nav><i>٠٧</i><span>رسالة مخصوصة</span></a></li>
-    <li><a href="#finale" data-nav><i>٠٨</i><span>الختام</span></a></li>
+    <li><a href="#lanterns" data-nav><i>٠٧</i><span>فوانيس الدعوات</span></a></li>
+    <li><a href="#letter" data-nav><i>٠٨</i><span>رسالة مخصوصة</span></a></li>
+    <li><a href="#finale" data-nav><i>٠٩</i><span>الختام</span></a></li>
   </ol>
 </nav>
 
@@ -303,6 +304,40 @@
     </div>
   </section>
 
+  <!-- ░░ 06b — LANTERNS OF DUAS ░░ -->
+  <section id="lanterns" class="sec sec--sky lanterns" data-section>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="gLantern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98f"/><stop offset=".55" stop-color="#f3a35a"/><stop offset="1" stop-color="#c8603a"/></linearGradient>
+        <radialGradient id="gLanternCore" cx=".5" cy=".7" r=".5"><stop offset="0" stop-color="#fff4cf"/><stop offset="1" stop-color="#fff4cf" stop-opacity="0"/></radialGradient>
+      </defs>
+    </svg>
+    <div class="sky" id="sky" aria-hidden="true">
+      <div class="sky__stars" id="skyStars"></div>
+      <svg class="sky__moon" viewBox="0 0 100 100"><path d="M64 10a42 42 0 1 0 26 66A36 36 0 0 1 64 10Z" fill="#F1DCAE"/></svg>
+      <div class="sky__horizon"></div>
+      <div class="sky__ambient" id="skyAmbient"></div>
+    </div>
+
+    <div class="container lanterns__head">
+      <p class="eyebrow" data-reveal>فوانيس الدعوات</p>
+      <h2 class="sec__title" data-split>كل فانوس طاير شايل دعوة ليكي</h2>
+      <p class="sec__lead" data-reveal>المسي السما في أي مكان عشان تطلقي فانوس.</p>
+    </div>
+
+    <div class="lanterns__stage" id="lanternStage" role="button" tabindex="0" aria-label="اطلقي فانوس بدعوة">
+      <span class="lanterns__hint" id="lanternHint" aria-hidden="true"><i></i>المسي هنا</span>
+    </div>
+
+    <div class="container lanterns__foot">
+      <p class="lanterns__final stepmask" id="lanternFinal"><span>وكل دعواتنا ليكي يا أمي</span></p>
+      <div class="lanterns__actions">
+        <span class="lanterns__count" id="lanternCount" aria-live="polite"></span>
+        <button type="button" class="btn btn--ghost magnetic" id="releaseAll"><span class="btn__label">اطلقي كل الفوانيس</span></button>
+      </div>
+    </div>
+  </section>
+
   <!-- ░░ 07 — A SPECIAL LETTER ░░ -->
   <section id="letter" class="sec sec--paper letter" data-section>
     <div class="container letter__inner">
@@ -388,6 +423,7 @@
 <script src="js/gallery.js"></script>
 <script src="js/birthday.js"></script>
 <script src="js/scratch.js"></script>
+<script src="js/lanterns.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
