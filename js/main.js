@@ -56,7 +56,6 @@
     App.music.init();
     App.gallery.init();
     App.birthday.init();
-    App.scratch.init();
     App.lanterns.init();
     App.anim.introSetup();
     App.anim.heroSetup();
