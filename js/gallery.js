@@ -5,7 +5,6 @@
 (function () {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
-  const arNum = (n) => String(n).padStart(2, '0').replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
   const BASE = 'assets/images/memories/';
 
   const G = { items: [], swiper: null, index: 0, source: null, isOpen: false };
@@ -18,7 +17,7 @@
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.innerHTML =
       `<span class="memcard__media"><img src="${BASE + m.art}" alt="" decoding="async"></span>` +
-      `<span class="memcard__body"><span class="memcard__num">ذكرى ${arNum(i + 1)}</span>` +
+      `<span class="memcard__body">` +
       `<span class="memcard__title"></span><span class="memcard__text"></span></span>`;
     btn.querySelector('.memcard__title').textContent = m.title;
     btn.querySelector('.memcard__text').textContent = m.text;
