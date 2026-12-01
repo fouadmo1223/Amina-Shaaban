@@ -49,7 +49,6 @@
 
     $('#blowBtn').addEventListener('click', () => this.blowAll());
     $('#replayBtn').addEventListener('click', () => this.relight());
-    App.anim.splitWords($('#wishText'));
   };
 
   Cake.updateCount = function () {
@@ -95,17 +94,21 @@
   Cake.celebrate = function () {
     if (this.celebrated) return;
     this.celebrated = true;
-    const sec = $('#surprise'), msg = $('#wishMsg'), words = $$('#wishText .wi');
+    const sec = $('#surprise'), msg = $('#wishMsg');
     sec.classList.add('is-dark');
     App.music.sfx('wish');
     const r = $('#cake').getBoundingClientRect();
     App.fx.confetti();
     App.fx.burst(r.left + r.width / 2, r.top + r.height * .2, { count: 120, power: 10 });
     const d = App.reduced ? 0 : 1;
-    gsap.timeline()
-      .set(msg, { autoAlpha: 1 })
-      .fromTo(words, { yPercent: 120, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, stagger: .08 * d, duration: 1.1 * d, ease: 'expo.out' })
-      .fromTo('#wishSub', { opacity: 0, y: 10 }, { opacity: .95, y: 0, duration: .9 * d, ease: 'power3.out' }, '-=.4')
+    App.anim.hideStep('#wishText');
+    App.anim.prepHeart('.cake__msg-heart');
+    gsap.timeline({ onComplete: () => { gsap.set(msg, { height: 'auto' }); ScrollTrigger.refresh(); } })
+      .set(msg, { visibility: 'visible' })
+      .fromTo(msg, { height: 0 }, { height: () => msg.scrollHeight, duration: .9 * d, ease: 'expo.inOut' })
+      .add(App.anim.drawHeart('.cake__msg-heart', { duration: 1.3 }), .45 * d)
+      .add(App.anim.stepReveal('#wishText', 1.4 * d || .01, !App.reduced), .55 * d)
+      .fromTo('#wishSub', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .8 * d, ease: 'power3.out' }, 1.6 * d)
       .to('#blowBtn', { autoAlpha: 0, duration: .3 * d, onComplete: () => { $('#blowBtn').hidden = true; } }, 0)
       .add(() => { const b = $('#replayBtn'); b.hidden = false; gsap.fromTo(b, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .8 * d, ease: 'power3.out' }); }, .6 * d);
     $('#cakeHint').textContent = 'كل سنة وإنتِ طيبة... أمنيتك هتتحقق إن شاء الله.';
@@ -115,7 +118,8 @@
     const d = App.reduced ? 0 : 1;
     this.celebrated = false;
     $('#surprise').classList.remove('is-dark');
-    gsap.to('#wishMsg', { autoAlpha: 0, duration: .4 * d });
+    const msg = $('#wishMsg');
+    gsap.to(msg, { height: 0, duration: .7 * d, ease: 'expo.inOut', onComplete: () => { gsap.set(msg, { visibility: 'hidden' }); ScrollTrigger.refresh(); } });
     this.candles.forEach((c, i) => {
       this.lit[i] = true;
       c.setAttribute('aria-label', `اطفي الشمعة رقم ${arNum(i + 1)}`);

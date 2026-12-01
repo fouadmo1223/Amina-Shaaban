@@ -111,6 +111,48 @@
     });
   };
 
+  /* ---------- Hearts: a gold pen draws the outline, then it fills and beats ---------- */
+  A.prepHeart = function (svgEl) {
+    const path = (typeof svgEl === 'string' ? $(svgEl) : svgEl)?.querySelector('path');
+    if (!path || App.reduced) return path;
+    const L = path.getTotalLength();
+    gsap.set(path, { strokeDasharray: L, strokeDashoffset: L, fillOpacity: 0, strokeOpacity: 1, scale: 1 });
+    return path;
+  };
+
+  A.drawHeart = function (svgEl, opts = {}) {
+    const el = typeof svgEl === 'string' ? $(svgEl) : svgEl;
+    const path = el && el.querySelector('path');
+    const tl = gsap.timeline();
+    if (!path || App.reduced) return tl;
+    const dur = opts.duration || 1.8;
+    const L = path.getTotalLength();
+    const svg = path.ownerSVGElement;
+    const pt = svg.createSVGPoint();
+    let last = 0;
+    tl.set(path, { strokeDasharray: L, strokeDashoffset: L, fillOpacity: 0, strokeOpacity: 1 })
+      .to(path, {
+        strokeDashoffset: 0, duration: dur, ease: 'power1.inOut',
+        onUpdate() {
+          if (opts.sparkle === false) return;
+          const now = performance.now();
+          if (now - last < 45) return;
+          last = now;
+          const len = L * this.progress();
+          const p = path.getPointAtLength(len);
+          pt.x = p.x; pt.y = p.y;
+          const m = svg.getScreenCTM();
+          if (!m) return;
+          const s = pt.matrixTransform(m);
+          App.fx.burst(s.x, s.y, { count: opts.small ? 2 : 4, power: opts.small ? 1.6 : 2.6 });
+        }
+      })
+      .to(path, { fillOpacity: 1, duration: .8, ease: 'power2.out' }, '-=.15')
+      .to(path, { strokeOpacity: .35, duration: .8 }, '<')
+      .to(path, { scale: 1.14, duration: .22, ease: 'power2.out', yoyo: true, repeat: 3, repeatDelay: .12 }, '-=.3');
+    return tl;
+  };
+
   /* ================= INTRO ================= */
   A.introSetup = function () {
     if (App.reduced) return;
@@ -118,6 +160,7 @@
     gsap.set('[data-intro="btn"]', { autoAlpha: 0, y: 24, scale: .94 });
     gsap.set('.intro__glow', { scale: .15, autoAlpha: 0 });
     A.hideStep('.intro__name');
+    A.prepHeart('.intro__sub .hd');
   };
 
   A.introPlay = function () {
@@ -131,6 +174,7 @@
       .add(A.stepReveal('.intro__name', 2.1, true), 1.1)
       .to('.intro__flourish', { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 2.9)
       .to('.intro__sub', { autoAlpha: 1, y: 0, duration: 1.2, ease: 'power3.out' }, 3.1)
+      .add(A.drawHeart('.intro__sub .hd', { duration: 1.3, small: true }), 3.6)
       .to('[data-intro="btn"]', { autoAlpha: 1, y: 0, scale: 1, duration: 1.2, ease: 'expo.out' }, 3.6);
     return tl;
   };
@@ -274,29 +318,28 @@
   };
 
   A.finale = function () {
-    const heart = $('#heartPath');
     const title = A.splitWords($('.finale__title'));
     const text = A.splitWords($('.finale__text'));
     A.hideStep('#loveLine');
+    A.prepHeart('.finale__heart');
+    A.prepHeart('.hd--love');
     gsap.set(title, { yPercent: 115 });
     gsap.set(text, { autoAlpha: 0, y: 14 });
     gsap.set(['#toTop', '.finale__credit', '.finale__eyebrow'], { autoAlpha: 0, y: 20 });
-    const L = heart.getTotalLength();
-    gsap.set(heart, { strokeDasharray: L, strokeDashoffset: L });
 
     gsap.timeline({ scrollTrigger: { trigger: '.finale__inner', start: 'top 70%', once: true } })
-      .to(heart, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' })
+      .add(A.drawHeart('.finale__heart', { duration: 2.4 }), 0)
       .to('.finale__eyebrow', { autoAlpha: 1, y: 0, duration: 1.2, ease: 'power3.out' }, .3)
-      .to(heart, { fill: 'rgba(198,164,106,.25)', duration: 1 }, '-=.6')
       .to(title, { yPercent: 0, stagger: .1, duration: 1.4, ease: 'expo.out' }, .6)
       .to(text, { autoAlpha: 1, y: 0, stagger: .05, duration: .9, ease: 'power2.out' }, 1.3)
       .add(A.stepReveal('#loveLine', 1.6, true), 2.6)
+      .add(A.drawHeart('.hd--love', { duration: 1.2 }), 4.1)
       .add(() => {
         const r = $('#loveLine').getBoundingClientRect();
         App.fx.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 140, power: 11 });
         App.music.sfx('wish');
-      }, 4.2)
-      .to(['#toTop', '.finale__credit'], { autoAlpha: 1, y: 0, stagger: .15, duration: 1, ease: 'power3.out' }, 4.4);
+      }, 5.4)
+      .to(['#toTop', '.finale__credit'], { autoAlpha: 1, y: 0, stagger: .15, duration: 1, ease: 'power3.out' }, 5.4);
 
     gsap.to('.finale__glow', { scale: 1.15, opacity: .8, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     gsap.to('.deco--d', { rotate: 40, ease: 'none', scrollTrigger: { trigger: '.finale', start: 'top bottom', end: 'bottom bottom', scrub: true } });

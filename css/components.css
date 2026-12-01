@@ -176,9 +176,13 @@ html[dir="rtl"] .menu { clip-path: circle(0% at calc(var(--gutter) + 1.6rem) cal
 .candle:nth-child(5) .candle__flame { animation-duration: 1.7s; animation-delay: -1s; }
 .candle__glow { transform-box: fill-box; transform-origin: center; animation: glowPulse 2.4s ease-in-out infinite alternate; }
 .candle__smoke { opacity: 0; }
-.cake__msg { position: relative; order: -1; min-height: 6.2rem; display: grid; place-content: end center; text-align: center; pointer-events: none; visibility: hidden; margin-bottom: .25rem; }
-.cake__msg-text { font-family: var(--f-script); font-weight: 700; font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.4rem); line-height: 1.5; color: var(--gold-2); text-shadow: 0 0 30px rgba(226,196,138,.6), 0 4px 20px rgba(0,0,0,.6); padding-inline: 1rem; }
-.cake__msg-sub { margin-top: .2rem; font-family: var(--f-head); font-size: var(--fs-md); color: var(--champagne); opacity: 0; text-shadow: 0 2px 14px rgba(0,0,0,.7); }
+.cake__msg { order: -1; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.cake__msg-in { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .5rem 0 1.5rem; text-align: center; }
+.cake__msg-heart { width: 2.8rem; height: 2.8rem; }
+.cake__msg-text { font-family: var(--f-script); font-weight: 700; font-size: clamp(1.7rem, 1.1rem + 2.4vw, 2.6rem); line-height: 1.6; filter: drop-shadow(0 0 18px rgba(226,196,138,.45)); }
+.cake__msg-text > span { background: var(--gold-grad); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: goldShift 7s linear infinite; }
+.cake__msg-sub { display: inline-flex; align-items: center; gap: .7rem; margin-top: .25rem; padding: .45rem 1.2rem; border-radius: 999px; font-family: var(--f-head); font-weight: 600; font-size: var(--fs-sm); color: var(--champagne); background: rgba(255,249,240,.06); border: 1px solid rgba(232,210,168,.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.cake__msg-sub::before, .cake__msg-sub::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-2); }
 .cake__actions { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: var(--sp-3); }
 .cake__count { font-size: var(--fs-xs); color: var(--champagne); opacity: .8; }
 

@@ -31,7 +31,7 @@
     <p class="intro__eyebrow" data-intro="fade">هدية مخصوصة</p>
     <p class="intro__name stepmask" data-intro="name"><span>أمينة شعبان</span></p>
     <img class="intro__flourish" src="assets/images/decorations/flourish.svg" alt="" data-intro="fade">
-    <p class="intro__sub" data-intro="fade">إلى أجمل نعمة في حياتنا... أمي ❤️</p>
+    <p class="intro__sub" data-intro="fade">إلى أجمل نعمة في حياتنا... أمي <svg class="hd hd--inline" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 55C8 38 8 18 20 14c6-2 10 1 12 6 2-5 6-8 12-6 12 4 12 24-12 41Z"/></svg></p>
     <button type="button" class="btn btn--gold magnetic" id="openGift" data-intro="btn">
       <span class="btn__label">افتحي هديتك يا أمي</span>
       <span class="btn__shine" aria-hidden="true"></span>
@@ -256,8 +256,11 @@
           <g id="candles"></g>
         </svg>
         <div class="cake__msg" id="wishMsg" aria-live="polite">
-          <p class="cake__msg-text" id="wishText">كل سنة وإنتِ منورة حياتنا يا أمي ❤️</p>
-          <p class="cake__msg-sub" id="wishSub">عيد ميلاد سعيد يا أمي أمينة</p>
+          <div class="cake__msg-in">
+            <svg class="hd cake__msg-heart" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 55C8 38 8 18 20 14c6-2 10 1 12 6 2-5 6-8 12-6 12 4 12 24-12 41Z"/></svg>
+            <p class="cake__msg-text stepmask" id="wishText"><span>كل سنة وإنتِ منورة حياتنا يا أمي</span></p>
+            <p class="cake__msg-sub" id="wishSub">عيد ميلاد سعيد يا أمي أمينة</p>
+          </div>
         </div>
       </div>
 
@@ -317,11 +320,11 @@
     </div>
     <div class="petals" data-petals="12" aria-hidden="true"></div>
     <div class="container finale__inner">
-      <svg class="finale__heart" viewBox="0 0 64 64" fill="none" stroke="#C6A46A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="heartPath" d="M32 55C8 38 8 18 20 14c6-2 10 1 12 6 2-5 6-8 12-6 12 4 12 24-12 41Z"/></svg>
+      <svg class="hd finale__heart" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 55C8 38 8 18 20 14c6-2 10 1 12 6 2-5 6-8 12-6 12 4 12 24-12 41Z"/></svg>
       <p class="eyebrow finale__eyebrow">أمي أمينة شعبان</p>
       <h2 class="finale__title" data-split>كل سنة وإنتِ طيبة يا أمي</h2>
       <p class="finale__text" data-split>ربنا يخليكي لينا، ويديم ضحكتك، ويكتبلك كل الخير والسعادة اللي تستاهليها.</p>
-      <p class="finale__love stepmask" id="loveLine"><span>بحبك يا أمي ❤️</span></p>
+      <p class="finale__love stepmask" id="loveLine"><span>بحبك يا أمي</span> <svg class="hd hd--love" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 55C8 38 8 18 20 14c6-2 10 1 12 6 2-5 6-8 12-6 12 4 12 24-12 41Z"/></svg></p>
       <button type="button" class="btn btn--ghost magnetic" id="toTop"><span class="btn__label">نرجع من الأول</span></button>
       <p class="finale__credit">صُنع بحب لأمي أمينة شعبان</p>
     </div>
