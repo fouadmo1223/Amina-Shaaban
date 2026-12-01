@@ -152,32 +152,35 @@
     App.music.sfx('paper');
     const d = App.reduced ? 0 : 1;
     const lines = $$('.paper__in > *', paper);
+    const refresh = () => { ScrollTrigger.refresh(); App.lenis && App.lenis.resize && App.lenis.resize(); };
 
-    gsap.timeline({
-      onComplete: () => {
-        ScrollTrigger.refresh();
-        App.lenis && App.lenis.resize && App.lenis.resize();
-        paper.focus({ preventScroll: true });
-      }
-    })
+    gsap.timeline()
+      // 1. break the seal and lift the flap
       .to('.envelope__tap', { autoAlpha: 0, duration: .3 * d })
-      .to('.envelope__seal', { scale: 0, rotate: 90, duration: .5 * d, ease: 'back.in(2)' }, 0)
-      .to('.envelope__flap', { rotationX: 180, transformPerspective: 900, transformOrigin: '50% 0%', duration: 1 * d, ease: 'power3.inOut' }, .3 * d)
+      .to('.envelope__seal', { scale: 0, rotate: 120, autoAlpha: 0, duration: .5 * d, ease: 'back.in(2)' }, 0)
+      .to('.envelope__text', { autoAlpha: 0, y: 10, duration: .4 * d }, .1 * d)
+      .to('.envelope__flap', { rotationX: 180, transformPerspective: 900, transformOrigin: '50% 0%', duration: .9 * d, ease: 'power3.inOut' }, .35 * d)
+      .to(wrap, { paddingTop: () => $('.envelope__flap').offsetHeight * .95, duration: .9 * d, ease: 'power3.inOut' }, .35 * d)
       .set('.envelope__flap', { zIndex: 0 }, .8 * d)
-      .to('.envelope__text', { autoAlpha: 0, duration: .4 * d }, .3 * d)
-      .to('.envelope__card', { yPercent: -55, duration: 1 * d, ease: 'power3.inOut' }, 1 * d)
-      .to(wrap, { y: 40, autoAlpha: 0, duration: .8 * d, ease: 'power2.in' }, 2 * d)
-      .to(wrap, { height: 0, marginTop: 0, duration: .7 * d, ease: 'power3.inOut' }, 2.6 * d)
+      // 2. the card rises out of the envelope
+      .to('.envelope__card', { yPercent: -48, duration: .9 * d, ease: 'power3.inOut' }, 1.05 * d)
+      // 3. the envelope steps aside and the full letter unfolds in its place
+      .to(env, { scale: .9, autoAlpha: 0, y: 30, duration: .55 * d, ease: 'power2.in' }, 1.9 * d)
       .add(() => {
+        wrap.hidden = true;
         paper.classList.add('is-open');
-        if (!App.reduced) {
-          const r = paper.getBoundingClientRect();
-          App.fx.burst(r.left + r.width / 2, r.top + 40, { count: 70, power: 7 });
-        }
+        refresh();
         if (App.ui) App.ui.scrollTo(paper);
-      }, 2.9 * d)
-      .fromTo(paper, { clipPath: 'inset(0% 0% 100% 0%)', y: 40 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.8 * d, ease: 'expo.inOut' }, 2.9 * d)
-      .fromTo(lines, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, stagger: .14 * d, duration: .9 * d, ease: 'power3.out' }, 3.5 * d);
+      }, 2.45 * d)
+      .fromTo(paper, { autoAlpha: 0, y: 50, scale: .96, clipPath: 'inset(0% 0% 100% 0%)' },
+        { autoAlpha: 1, y: 0, scale: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5 * d, ease: 'expo.out' }, 2.5 * d)
+      .add(() => {
+        if (App.reduced) return;
+        const r = paper.getBoundingClientRect();
+        App.fx.burst(r.left + r.width / 2, Math.max(60, r.top + 40), { count: 70, power: 7 });
+      }, 2.7 * d)
+      .fromTo(lines, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: .12 * d, duration: .8 * d, ease: 'power3.out' }, 2.8 * d)
+      .add(() => { gsap.set(paper, { clearProps: 'clipPath,transform' }); refresh(); paper.focus({ preventScroll: true }); });
   };
 
   App.birthday = {

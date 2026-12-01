@@ -89,7 +89,8 @@
   I.scrollTo = function (target) {
     const el = typeof target === 'string' ? $(target) : target;
     if (!el) return;
-    if (App.lenis) App.lenis.scrollTo(el, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    const offset = el.id === 'hero' ? 0 : -90; // keep the top clear of the nav
+    if (App.lenis) App.lenis.scrollTo(el, { offset, duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
     else el.scrollIntoView({ behavior: App.reduced ? 'auto' : 'smooth' });
   };
 
