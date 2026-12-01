@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#29121c">
+  <title>كل سنة وإنتِ أجمل حكاية • أمينة شعبان</title>
+  <meta name="description" content="هدية عيد ميلاد مخصوصة لأجمل أم في الدنيا — أمينة شعبان">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/aref-ruqaa-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/el-messiri-arabic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/readex-pro-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="is-locked">
+
+<!-- ░░ Global layers ░░ -->
+<div class="grain" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+<!-- ░░ 01 — CINEMATIC INTRO ░░ -->
+<section id="intro" class="intro" aria-label="مقدمة">
+  <div class="intro__glow" aria-hidden="true"></div>
+  <div class="intro__beam" aria-hidden="true"></div>
+  <div class="intro__inner">
+    <p class="intro__eyebrow" data-intro="fade">هدية مخصوصة</p>
+    <p class="intro__name stepmask" data-intro="name"><span>أمينة شعبان</span></p>
+    <img class="intro__flourish" src="assets/images/decorations/flourish.svg" alt="" data-intro="fade">
+    <p class="intro__sub" data-intro="fade">إلى أجمل نعمة في حياتنا... أمي ❤️</p>
+    <button type="button" class="btn btn--gold magnetic" id="openGift" data-intro="btn">
+      <span class="btn__label">افتحي هديتك يا أمي</span>
+      <span class="btn__shine" aria-hidden="true"></span>
+    </button>
+  </div>
+</section>
+
+<!-- ░░ Navigation ░░ -->
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#hero" data-nav>أمينة</a>
+  <button type="button" class="nav__toggle magnetic" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="القائمة">
+    <span></span><span></span>
+  </button>
+</header>
+<nav class="menu" id="menu" aria-label="أقسام الموقع" aria-hidden="true">
+  <ol class="menu__list">
+    <li><a href="#hero" data-nav><i>٠١</i><span>البداية</span></a></li>
+    <li><a href="#message" data-nav><i>٠٢</i><span>رسالة من القلب</span></a></li>
+    <li><a href="#gallery" data-nav><i>٠٣</i><span>ألبوم الذكريات</span></a></li>
+    <li><a href="#reasons" data-nav><i>٠٤</i><span>إنتِ مميزة ليه</span></a></li>
+    <li><a href="#surprise" data-nav><i>٠٥</i><span>مفاجأة عيد الميلاد</span></a></li>
+    <li><a href="#letter" data-nav><i>٠٦</i><span>رسالة مخصوصة</span></a></li>
+    <li><a href="#finale" data-nav><i>٠٧</i><span>الختام</span></a></li>
+  </ol>
+</nav>
+
+<!-- ░░ Music ░░ -->
+<div class="music" id="music">
+  <button type="button" class="music__btn" id="musicToggle" aria-pressed="false" aria-label="تشغيل الموسيقى">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <label class="music__vol">
+    <span class="sr-only">مستوى الصوت</span>
+    <input type="range" id="musicVol" min="0" max="1" step="0.01" value="0.45">
+  </label>
+</div>
+
+<main id="site">
+
+  <!-- ░░ 02 — HERO ░░ -->
+  <section id="hero" class="hero" data-section>
+    <div class="hero__bg" aria-hidden="true">
+      <img class="deco deco--a" src="assets/images/decorations/flower.svg" alt="" data-speed="-60">
+      <img class="deco deco--b" src="assets/images/decorations/flower.svg" alt="" data-speed="80">
+      <div class="hero__light"></div>
+    </div>
+    <div class="petals" data-petals="9" aria-hidden="true"></div>
+
+    <div class="hero__frame" data-hero="frame">
+      <div class="arch">
+        <svg class="arch__art" viewBox="0 0 300 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="archBg" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#7a3348"/><stop offset=".55" stop-color="#451B2A"/><stop offset="1" stop-color="#1a0a11"/></radialGradient>
+            <radialGradient id="archHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7b8" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#archBg)"/>
+          <circle class="arch__halo" cx="150" cy="150" r="130" fill="url(#archHalo)"/>
+          <g class="bloom" id="bloom" fill="none" stroke="#E2C48A" stroke-width="1.2" stroke-linecap="round"></g>
+          <g class="arch__stars" fill="#E8D2A8">
+            <circle cx="46" cy="250" r="1.6"/><circle cx="252" cy="96" r="1.4"/><circle cx="230" cy="280" r="1.8"/><circle cx="70" cy="110" r="1.2"/><circle cx="262" cy="200" r="1.1"/><circle cx="38" cy="180" r="1.3"/>
+          </g>
+        </svg>
+        <span class="arch__word">أمي</span>
+      </div>
+      <div class="arch__ring" aria-hidden="true"></div>
+      <div class="arch__ring arch__ring--2" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero__text">
+      <p class="eyebrow" data-hero="fade">عيد ميلاد سعيد يا أمينة</p>
+      <p class="hero__name stepmask" data-hero="name"><span>أمينة شعبان</span></p>
+      <h1 class="hero__title" data-split>كل سنة وإنتِ أجمل حكاية في حياتنا</h1>
+      <p class="hero__lead" data-hero="fade">النهارده مش مجرد عيد ميلاد... النهارده عيد ميلاد أغلى إنسانة في الدنيا.</p>
+    </div>
+
+    <a href="#message" class="scroll-hint" data-nav data-hero="fade" aria-label="انزلي لتحت">
+      <span class="scroll-hint__label">اكتشفي</span>
+      <span class="scroll-hint__line"><i></i></span>
+    </a>
+  </section>
+
+  <!-- ░░ 03 — MESSAGE FROM THE HEART ░░ -->
+  <section id="message" class="sec sec--light message" data-section>
+    <div class="message__quote" aria-hidden="true">”</div>
+    <div class="container">
+      <p class="eyebrow eyebrow--dark" data-reveal>رسالة من القلب لأمينة</p>
+      <div class="message__body" id="messageBody">
+        <p>يا أمي، مهما كبرنا هنفضل دايمًا محتاجين وجودك، وحنانك، ودعواتك.</p>
+        <p>إنتِ الأمان اللي بنرجعله، والضحكة اللي بتنور البيت، والقلب اللي عمره ما اتأخر علينا.</p>
+        <p>ربنا يخليكي لينا ويديم وجودك في حياتنا، ويفرح قلبك زي ما طول عمرك بتفرحي قلوبنا.</p>
+      </div>
+      <svg class="message__line" viewBox="0 0 300 24" fill="none" aria-hidden="true">
+        <path d="M296 12H180" stroke="#C6A46A" stroke-width="1.4"/>
+        <path d="M120 12H4" stroke="#C6A46A" stroke-width="1.4"/>
+        <path d="M150 2c9 0 13 7 0 10-13-3-9-10 0-10ZM150 22c9 0 13-7 0-10-13 3-9 10 0 10Z" fill="#C6A46A"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ░░ 04 — MEMORY GALLERY ░░ -->
+  <section id="gallery" class="sec sec--dark gallery" data-section>
+    <div class="container">
+      <header class="sec__head">
+        <p class="eyebrow" data-reveal>ذكريات أمينة الغالية</p>
+        <h2 class="sec__title" data-split>كل ذكرى حلوة فيها حكاية، وكل حكاية فيها إنتِ يا أمينة</h2>
+        <p class="sec__lead" data-reveal>لحظات صغيرة بس عمرها ما بتتنسي... دوسي على أي ذكرى.</p>
+      </header>
+    </div>
+    <div class="gallery__swiper swiper" id="gallerySwiper" aria-label="ألبوم الصور">
+      <div class="swiper-wrapper" id="gallerySlides"></div>
+      <div class="gallery__nav">
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="mason" id="galleryMason"></div>
+    </div>
+  </section>
+
+  <!-- ░░ 05 — WHY YOU ARE SPECIAL ░░ -->
+  <section id="reasons" class="sec sec--wine reasons" data-section>
+    <div class="reasons__pin" id="reasonsPin">
+      <div class="reasons__bg" aria-hidden="true">
+        <img class="deco deco--c" src="assets/images/decorations/flower.svg" alt="">
+      </div>
+      <div class="reasons__track" id="reasonsTrack">
+        <div class="reasons__intro">
+          <p class="eyebrow">أمينة مميزة ليه؟</p>
+          <h2 class="sec__title">لأنك أمينة... وبس</h2>
+          <p class="sec__lead">أسباب بسيطة من ألف سبب بنحبك عشانهم.</p>
+          <span class="reasons__swipe" aria-hidden="true">اسحبي للجنب</span>
+        </div>
+
+        <article class="rcard tilt">
+          <span class="rcard__num" aria-hidden="true">٠١</span>
+          <svg class="rcard__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 8 11v11c0 10 7 18 16 21 9-3 16-11 16-21V11L24 5Z"/><path d="m17 24 5 5 9-10"/></svg>
+          <h3>لأنك دايمًا مصدر الأمان.</h3>
+          <p>وجودك جنبنا بيخلّي أي خوف يهون.</p>
+        </article>
+        <article class="rcard tilt">
+          <span class="rcard__num" aria-hidden="true">٠٢</span>
+          <svg class="rcard__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 41C7 29 7 14 16 11c4-1 7 1 8 4 1-3 4-5 8-4 9 3 9 18-8 30Z"/></svg>
+          <h3>لأن قلبك مفيهوش غير الحب.</h3>
+          <p>حتى وقت ما بتزعلي، حنانك بيسبق عتابك.</p>
+        </article>
+        <article class="rcard tilt">
+          <span class="rcard__num" aria-hidden="true">٠٣</span>
+          <svg class="rcard__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 6a17 17 0 1 0 9 26A14 14 0 0 1 33 6Z"/><path d="m36 9 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></svg>
+          <h3>لأن دعواتك أجمل هدية.</h3>
+          <p>كل خطوة حلوة في حياتنا وراها دعوة منك.</p>
+        </article>
+        <article class="rcard tilt">
+          <span class="rcard__num" aria-hidden="true">٠٤</span>
+          <svg class="rcard__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 23 24 7l18 16"/><path d="M11 20v21h26V20"/><path d="M20 41V29h8v12"/></svg>
+          <h3>لأن وجودك بيخلّي البيت بيت.</h3>
+          <p>الأكل أحلى، والضحكة أعلى، والبيت أدفى بيكي.</p>
+        </article>
+        <article class="rcard tilt">
+          <span class="rcard__num" aria-hidden="true">٠٥</span>
+          <svg class="rcard__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4c1.5 9 5 12.500 14 14-9 1.500-12.500 5-14 14-1.500-9-5-12.500-14-14 9-1.500 12.500-5 14-14Z"/><path d="M38 31c.7 4 2 5.300 6 6-4 .7-5.300 2-6 6-.7-4-2-5.300-6-6 4-.7 5.300-2 6-6Z"/></svg>
+          <h3>لأنك أجمل نعمة ربنا رزقنا بيها.</h3>
+          <p>ومهما حمدنا ربنا عليكي عمرنا ما هنوفّي.</p>
+        </article>
+        <article class="rcard tilt">
+          <span class="rcard__num" aria-hidden="true">٠٦</span>
+          <svg class="rcard__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24Z"/><circle cx="24" cy="24" r="6"/></svg>
+          <h3>لأنك بتشوفي تعبنا قبل ما نحكيه.</h3>
+          <p>عينك بتقرا قلوبنا من غير كلام.</p>
+        </article>
+        <article class="rcard tilt">
+          <span class="rcard__num" aria-hidden="true">٠٧</span>
+          <svg class="rcard__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12C19 8 11 7 5 9v29c6-2 14-1 19 3 5-4 13-5 19-3V9c-6-2-14-1-19 3Z"/><path d="M24 12v29"/></svg>
+          <h3>لأنك الحكاية اللي كل حكاياتنا بتبدأ منها.</h3>
+          <p>ومن غيرك مفيش حاجة كانت هتبقى حلوة كده.</p>
+        </article>
+        <article class="rcard tilt">
+          <span class="rcard__num" aria-hidden="true">٠٨</span>
+          <svg class="rcard__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="21" width="30" height="21" rx="4"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><path d="M24 29v5"/></svg>
+          <h3>لأن اسمك أمينة... وإنتِ فعلًا أمينة على قلوبنا.</h3>
+          <p>كل سر وكل حلم وكل خوف، كان في أمان معاكي.</p>
+        </article>
+        <div class="reasons__end" aria-hidden="true"></div>
+      </div>
+      <div class="reasons__progress" aria-hidden="true"><i id="reasonsBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ░░ 06 — THE BIRTHDAY SURPRISE ░░ -->
+  <section id="surprise" class="sec sec--night surprise" data-section>
+    <div class="surprise__glow" aria-hidden="true"></div>
+    <div class="container surprise__inner">
+      <p class="eyebrow" data-reveal>مفاجأة لأمينة</p>
+      <h2 class="sec__title" data-split>اطفي الشموع يا أمينة، واتمني أمنية</h2>
+      <p class="sec__lead" id="cakeHint" data-reveal>المسي كل شمعة عشان تطفيها... أو دوسي «انفخي الشموع».</p>
+
+      <div class="cake-wrap" id="cakeWrap">
+        <svg class="cake" id="cake" viewBox="0 0 360 390" role="group" aria-label="تورتة عيد ميلاد أمينة بالشموع">
+          <defs>
+            <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9F0"/><stop offset="1" stop-color="#E8D2A8"/></linearGradient>
+            <linearGradient id="gWine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b2b3f"/><stop offset="1" stop-color="#451B2A"/></linearGradient>
+            <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8D2A8"/><stop offset=".5" stop-color="#C6A46A"/><stop offset="1" stop-color="#9c7d46"/></linearGradient>
+            <linearGradient id="gCandle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF9F0"/><stop offset="1" stop-color="#D9A6A6"/></linearGradient>
+            <radialGradient id="gGlow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".85"/><stop offset=".45" stop-color="#FFB45A" stop-opacity=".3"/><stop offset="1" stop-color="#FFB45A" stop-opacity="0"/></radialGradient>
+            <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF9A3D"/><stop offset=".6" stop-color="#FFD27A"/><stop offset="1" stop-color="#FFF6D8"/></linearGradient>
+          </defs>
+          <ellipse cx="180" cy="352" rx="165" ry="20" fill="#000" opacity=".35"/>
+          <ellipse cx="180" cy="340" rx="160" ry="22" fill="url(#gGold)"/>
+          <ellipse cx="180" cy="336" rx="140" ry="16" fill="#E8D2A8" opacity=".35"/>
+          <!-- tier 1 -->
+          <rect x="52" y="248" width="256" height="90" rx="16" fill="url(#gCream)"/>
+          <path d="M52 262c0-8 7-14 16-14h224c9 0 16 6 16 14v6c-10 0-10 16-20 16s-10-12-20-12-10 18-20 18-10-14-20-14-10 20-20 20-10-14-20-14-10 16-20 16-10-16-20-16-10 14-20 14-10-18-20-18-10 12-20 12-10-16-20-16Z" fill="url(#gWine)"/>
+          <g fill="url(#gGold)"><circle cx="86" cy="316" r="5"/><circle cx="124" cy="322" r="5"/><circle cx="162" cy="316" r="5"/><circle cx="198" cy="322" r="5"/><circle cx="236" cy="316" r="5"/><circle cx="274" cy="322" r="5"/></g>
+          <!-- tier 2 -->
+          <rect x="86" y="192" width="188" height="68" rx="14" fill="url(#gCream)"/>
+          <path d="M86 204c0-7 6-12 14-12h160c8 0 14 5 14 12v4c-8 0-8 14-16 14s-8-10-16-10-8 14-16 14-8-12-16-12-8 16-16 16-8-12-16-12-8 12-16 12-8-12-16-12-8 10-16 10Z" fill="#D9A6A6"/>
+          <path d="M98 246h164" stroke="url(#gGold)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+          <!-- tier 3 -->
+          <rect x="120" y="140" width="120" height="60" rx="12" fill="url(#gCream)"/>
+          <path d="M120 152c0-6 5-12 12-12h96c7 0 12 6 12 12v3c-6 0-6 12-12 12s-6-8-12-8-6 12-12 12-6-10-12-10-6 10-12 10-6-8-12-8-6 9-12 9Z" fill="url(#gWine)"/>
+          <!-- candles -->
+          <g id="candles"></g>
+        </svg>
+        <div class="cake__msg" id="wishMsg" aria-live="polite">
+          <p class="cake__msg-text" id="wishText">كل سنة وإنتِ منورة حياتنا يا أمي ❤️</p>
+          <p class="cake__msg-sub" id="wishSub">عيد ميلاد سعيد يا أمينة</p>
+        </div>
+      </div>
+
+      <div class="cake__actions">
+        <span class="cake__count" id="candleCount" aria-live="polite">٥ شموع منورة</span>
+        <button type="button" class="btn btn--ghost magnetic" id="blowBtn"><span class="btn__label">انفخي الشموع</span></button>
+        <button type="button" class="btn btn--gold magnetic" id="replayBtn" hidden><span class="btn__label">شغّلي المفاجأة تاني</span><span class="btn__shine" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ 07 — A SPECIAL LETTER ░░ -->
+  <section id="letter" class="sec sec--paper letter" data-section>
+    <div class="container letter__inner">
+      <p class="eyebrow eyebrow--dark" data-reveal>جواب وصل لأمينة</p>
+      <h2 class="sec__title sec__title--dark" data-split>في ظرف جواه كل اللي في قلبنا</h2>
+
+      <div class="envelope-wrap" id="envWrap">
+        <button type="button" class="envelope" id="envelope" aria-expanded="false" aria-controls="paper" aria-label="افتحي الظرف">
+          <span class="envelope__back"></span>
+          <span class="envelope__card"><i>إلى أمينة</i></span>
+          <span class="envelope__front"></span>
+          <span class="envelope__flap"></span>
+          <span class="envelope__seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21C3 14.500 3 7 7.500 6c2-.4 3.500.6 4.500 2 1-1.400 2.500-2.400 4.500-2C21 7 21 14.500 12 21Z" fill="currentColor"/></svg>
+          </span>
+          <span class="envelope__text">رسالة مخصوص لأغلى أم في الدنيا</span>
+          <span class="envelope__tap">اضغطي لتفتحي</span>
+        </button>
+      </div>
+
+      <article class="paper" id="paper" aria-label="الرسالة" tabindex="-1">
+        <div class="paper__in">
+          <img class="paper__orn paper__orn--top" src="assets/images/decorations/flourish.svg" alt="">
+          <h3 class="paper__to">إلى أمي الغالية، أمينة شعبان</h3>
+          <p>يا أحلى أمّ في الدنيا، يا أمينة،</p>
+          <p>النهارده مش بس عيد ميلادك... النهارده عيد كل حاجة حلوة في حياتنا، لأن ربنا بعتك لينا نعمة ما نستاهلهاش.</p>
+          <p>مهما كتبت ومهما قلت عمري ما هوفّي حقك. إنتِ اللي سهرتي عشان ننام، وتعبتي عشان نرتاح، وفضلتي تدعيلنا حتى وإحنا مش واخدين بالنا.</p>
+          <p>واسمك على مسمّى يا أمينة... طول عمرك أمينة على قلوبنا وأسرارنا وأحلامنا، وعمرك ما خذلتي حد فينا.</p>
+          <p>كل ما بكبر بفهم أكتر إن كل حاجة حلوة فينا هي منك؛ حنانك، وصبرك، وطيبة قلبك اللي عمرها ما بخلت على حد.</p>
+          <p>وحشني حضنك لما الدنيا بتتقل، وكلمة «ماتخافش أنا جنبك» اللي كانت بتصلّح كل حاجة.</p>
+          <p>ربنا يخليكي لينا، ويطوّل في عمرك، ويجعل أيامك كلها فرح وصحة وراحة بال، ويرزقك من الخير أضعاف اللي إدتيهولنا.</p>
+          <p>كل سنة وإنتِ قلب البيت وروحه يا أمي... كل سنة وإنتِ طيبة يا أمينة.</p>
+          <p class="paper__sign">بحبك أكتر من أي كلام،<br><b>ولادك</b></p>
+          <img class="paper__orn paper__orn--bot" src="assets/images/decorations/flourish.svg" alt="">
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ░░ 08 — FINAL CINEMATIC ENDING ░░ -->
+  <section id="finale" class="sec sec--final finale" data-section>
+    <div class="finale__bg" aria-hidden="true">
+      <div class="finale__glow"></div>
+      <img class="deco deco--d" src="assets/images/decorations/flower.svg" alt="">
+      <img class="deco deco--e" src="assets/images/decorations/flower.svg" alt="">
+    </div>
+    <div class="petals" data-petals="12" aria-hidden="true"></div>
+    <div class="container finale__inner">
+      <svg class="finale__heart" viewBox="0 0 64 64" fill="none" stroke="#C6A46A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="heartPath" d="M32 55C8 38 8 18 20 14c6-2 10 1 12 6 2-5 6-8 12-6 12 4 12 24-12 41Z"/></svg>
+      <p class="eyebrow finale__eyebrow">أمينة شعبان</p>
+      <h2 class="finale__title" data-split>كل سنة وإنتِ طيبة يا أمي</h2>
+      <p class="finale__text" data-split>ربنا يخليكي لينا، ويديم ضحكتك، ويكتبلك كل الخير والسعادة اللي تستاهليها.</p>
+      <p class="finale__love stepmask" id="loveLine"><span>بحبك يا أمي ❤️</span></p>
+      <button type="button" class="btn btn--ghost magnetic" id="toTop"><span class="btn__label">نرجع من الأول</span></button>
+      <p class="finale__credit">صُنع بحب لأمينة شعبان</p>
+    </div>
+  </section>
+</main>
+
+<!-- ░░ Lightbox ░░ -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة" aria-hidden="true">
+  <div class="lb__backdrop" data-lb-close></div>
+  <figure class="lb__stage">
+    <div class="lb__card" id="lbCard">
+      <img class="lb__img" id="lbImg" alt="">
+      <figcaption class="lb__cap" id="lbCap"><b id="lbTitle"></b><span id="lbText"></span></figcaption>
+    </div>
+  </figure>
+  <button type="button" class="lb__btn lb__close" id="lbClose" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <button type="button" class="lb__btn lb__prev" id="lbPrev" aria-label="الصورة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+  <button type="button" class="lb__btn lb__next" id="lbNext" aria-label="الصورة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/Flip.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/vendor/swiper-bundle.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/music.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/birthday.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
