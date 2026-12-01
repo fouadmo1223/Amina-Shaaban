@@ -44,6 +44,7 @@
   function boot() {
     if (typeof gsap === 'undefined') { document.body.classList.remove('is-locked'); $('#intro') && $('#intro').remove(); return; }
     gsap.registerPlugin(ScrollTrigger, Flip);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     if (App.reduced) document.documentElement.classList.add('is-reduced');
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
@@ -65,14 +66,16 @@
     window.addEventListener('load', () => ScrollTrigger.refresh());
 
     const start = () => {
+      document.documentElement.classList.remove('fonts-wait');
       ScrollTrigger.refresh();
       App.anim.introPlay();
     };
-    // wait for fonts so measurements (pins, step reveals) are exact
-    if (document.fonts && document.fonts.ready) {
-      Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]).then(start);
-    } else start();
-
+    // load exactly the fonts the intro uses, then reveal text already in its real font
+    const want = ['700 1em "Aref Ruqaa"', '600 1em "El Messiri"', '400 1em "Readex Pro"', '500 1em "Readex Pro"', '300 1em "Readex Pro"', '700 1em "El Messiri"'];
+    const fontsReady = document.fonts && document.fonts.load
+      ? Promise.all(want.map(f => document.fonts.load(f, 'أمينة شعبان').catch(() => null)))
+      : Promise.resolve();
+    Promise.race([fontsReady, new Promise(r => setTimeout(r, 3500))]).then(() => requestAnimationFrame(start));
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

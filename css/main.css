@@ -4,18 +4,18 @@
    ========================================================= */
 
 /* ---------- Fonts (local, Arabic + Latin subsets) ---------- */
-@font-face { font-family: "Readex Pro"; font-weight: 300; font-display: swap; src: url("../assets/fonts/readex-pro-arabic-300-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
-@font-face { font-family: "Readex Pro"; font-weight: 400; font-display: swap; src: url("../assets/fonts/readex-pro-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
-@font-face { font-family: "Readex Pro"; font-weight: 500; font-display: swap; src: url("../assets/fonts/readex-pro-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
-@font-face { font-family: "Readex Pro"; font-weight: 600; font-display: swap; src: url("../assets/fonts/readex-pro-arabic-600-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
-@font-face { font-family: "Readex Pro"; font-weight: 300; font-display: swap; src: url("../assets/fonts/readex-pro-latin-300-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
-@font-face { font-family: "Readex Pro"; font-weight: 400; font-display: swap; src: url("../assets/fonts/readex-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
-@font-face { font-family: "Readex Pro"; font-weight: 500; font-display: swap; src: url("../assets/fonts/readex-pro-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
-@font-face { font-family: "El Messiri"; font-weight: 400; font-display: swap; src: url("../assets/fonts/el-messiri-arabic-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "El Messiri"; font-weight: 600; font-display: swap; src: url("../assets/fonts/el-messiri-arabic-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "El Messiri"; font-weight: 700; font-display: swap; src: url("../assets/fonts/el-messiri-arabic-700-normal.woff2") format("woff2"); }
-@font-face { font-family: "Aref Ruqaa"; font-weight: 400; font-display: swap; src: url("../assets/fonts/aref-ruqaa-arabic-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Aref Ruqaa"; font-weight: 700; font-display: swap; src: url("../assets/fonts/aref-ruqaa-arabic-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Readex Pro"; font-weight: 300; font-display: block; src: url("../assets/fonts/readex-pro-arabic-300-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+@font-face { font-family: "Readex Pro"; font-weight: 400; font-display: block; src: url("../assets/fonts/readex-pro-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+@font-face { font-family: "Readex Pro"; font-weight: 500; font-display: block; src: url("../assets/fonts/readex-pro-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+@font-face { font-family: "Readex Pro"; font-weight: 600; font-display: block; src: url("../assets/fonts/readex-pro-arabic-600-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+@font-face { font-family: "Readex Pro"; font-weight: 300; font-display: block; src: url("../assets/fonts/readex-pro-latin-300-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Readex Pro"; font-weight: 400; font-display: block; src: url("../assets/fonts/readex-pro-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Readex Pro"; font-weight: 500; font-display: block; src: url("../assets/fonts/readex-pro-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "El Messiri"; font-weight: 400; font-display: block; src: url("../assets/fonts/el-messiri-arabic-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "El Messiri"; font-weight: 600; font-display: block; src: url("../assets/fonts/el-messiri-arabic-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "El Messiri"; font-weight: 700; font-display: block; src: url("../assets/fonts/el-messiri-arabic-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Aref Ruqaa"; font-weight: 400; font-display: block; src: url("../assets/fonts/aref-ruqaa-arabic-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Aref Ruqaa"; font-weight: 700; font-display: block; src: url("../assets/fonts/aref-ruqaa-arabic-700-normal.woff2") format("woff2"); }
 
 /* ---------- Design tokens ---------- */
 :root {
@@ -135,7 +135,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--gold) var(--wine-900); }
 
 /* split words */
 .w { display: inline-block; vertical-align: top; overflow: hidden; padding-block: .12em; margin-block: -.12em; }
-.w > .wi { display: inline-block; will-change: transform; }
+.w > .wi { display: inline-block; }
 
 /* stepped letter-by-letter mask (keeps Arabic glyphs connected) */
 .stepmask { display: block; }
@@ -280,3 +280,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--gold) var(--wine-900); }
 .finale__text { font-weight: 300; font-size: var(--fs-md); max-width: 36rem; color: var(--champagne); }
 .finale__love { font-family: var(--f-script); font-weight: 700; font-size: clamp(2.6rem, 1.6rem + 6vw, 6.5rem); line-height: 1.6; margin-block: var(--sp-2); filter: drop-shadow(0 0 30px rgba(226,196,138,.4)); }
 .finale__credit { font-family: var(--f-head); font-weight: 600; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); color: var(--champagne); margin-top: var(--sp-4); }
+
+/* ---------- Font loading gate ---------- */
+.fonts-wait .intro__inner, .fonts-wait #site, .fonts-wait .nav, .fonts-wait .music { visibility: hidden; }
