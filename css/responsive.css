@@ -1,0 +1,85 @@
+/* =========================================================
+   responsive.css — mobile is the base; these layers add
+   intentional tablet & desktop compositions.
+   ========================================================= */
+
+/* Small phones */
+@media (max-width: 360px) {
+  .intro__name { font-size: 2.9rem; }
+  .hero__frame { width: 56vw; }
+  .btn { padding-inline: 1.6rem; }
+}
+
+/* Short screens (landscape phones) */
+@media (max-height: 560px) and (orientation: landscape) {
+  .hero { flex-direction: row; gap: var(--sp-5); padding-top: calc(var(--safe-t) + 4.5rem); }
+  .hero__frame { width: 22vw; }
+  .hero__text { margin-top: 0; text-align: start; }
+  .scroll-hint { display: none; }
+  .rcard { min-height: 72svh; }
+  .rcard__icon { margin-top: 3.5rem; }
+}
+
+/* Tablet ≥ 768px */
+@media (min-width: 768px) {
+  .sec { --radius-lg: 3rem; }
+  .gallery__swiper { display: none; }
+  .mason { display: block; columns: 2; column-gap: 1.25rem; }
+  .hero__frame { width: 290px; }
+  .rcard { width: 22rem; }
+  .reasons__track { gap: 1.5rem; }
+  .reasons__intro { width: 26rem; }
+  .cake-wrap { width: 440px; }
+  .cake__actions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .cake__count { width: 100%; text-align: center; }
+}
+
+/* Desktop ≥ 1024px */
+@media (min-width: 1024px) {
+  .mason { columns: 3; column-gap: 1.5rem; }
+  .mem { margin-bottom: 1.5rem; }
+
+  .hero {
+    flex-direction: row; justify-content: center; gap: clamp(3rem, 6vw, 7rem);
+    padding-top: 6rem; text-align: start;
+  }
+  .hero__frame { width: clamp(300px, 26vw, 400px); order: 2; }
+  .hero__text { margin-top: 0; max-width: 40rem; }
+  .hero__lead { margin-inline: 0; }
+  .deco--a { right: -8%; top: -12%; }
+  .deco--b { left: -10%; }
+
+  .message__body p { font-size: clamp(2rem, 1.2rem + 1.6vw, 3rem); }
+
+  .rcard { width: 25rem; min-height: 30rem; padding: 2.25rem 2rem; }
+  .rcard__num { font-size: 7rem; }
+  .reasons__intro { width: 32rem; padding-inline-end: var(--sp-5); }
+  .reasons__intro .sec__title { font-size: clamp(2.6rem, 1.5rem + 2.6vw, 4.2rem); }
+
+  .surprise__inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 4rem; text-align: start; }
+  .surprise__inner > .eyebrow, .surprise__inner > .sec__title, .surprise__inner > .sec__lead { grid-column: 1; }
+  .surprise__inner > .cake-wrap { grid-column: 2; grid-row: 1 / span 4; justify-self: center; }
+  .surprise__inner > .cake__actions { grid-column: 1; justify-content: flex-start; }
+  .cake__count { text-align: start; }
+
+  .lb__prev { right: auto; left: auto; bottom: 50%; translate: 0 50%; inset-inline-start: 2rem; }
+  .lb__next { right: auto; left: auto; bottom: 50%; translate: 0 50%; inset-inline-end: 2rem; }
+}
+
+/* Large desktop */
+@media (min-width: 1440px) {
+  .container { max-width: 1320px; }
+  .hero__frame { width: 420px; }
+}
+
+/* Fine pointers get hover-only niceties */
+@media (hover: none) {
+  .memcard:hover img { transform: none; }
+}
+
+/* Reduced motion: the horizontal journey becomes a calm vertical list */
+.is-reduced .reasons__pin { height: auto; display: block; padding-block: var(--sp-7); }
+.is-reduced .reasons__track { flex-direction: column; width: auto; max-width: 40rem; margin-inline: auto; }
+.is-reduced .rcard, .is-reduced .reasons__intro { width: 100%; min-height: 0; }
+.is-reduced .rcard__icon { margin-top: 4rem; }
+.is-reduced .reasons__progress, .is-reduced .reasons__swipe { display: none; }
