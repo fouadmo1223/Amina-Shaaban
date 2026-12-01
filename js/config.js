@@ -1,0 +1,34 @@
+/* =========================================================
+   config.js — every piece of editable content in one place.
+   Change texts here; no other file needs touching.
+   ========================================================= */
+window.App = window.App || {};
+App.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+App.isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+App.config = {
+  name: 'أمينة شعبان',
+
+  /* Memory cards (section 04).
+     art: any image inside assets/images/memories/ (svg, jpg, png, webp).
+     Add or remove items freely — the gallery rebuilds itself. */
+  memories: [
+    { art: 'memory-01.svg', title: 'ريحة أكل البيت',        text: 'يوم الجمعة، والبيت كله مستني إيدك الحلوة.' },
+    { art: 'memory-02.svg', title: 'دعواتك قبل الامتحان',   text: 'كنا بنخرج مطمنين عشان عارفين إنك بتدعيلنا.' },
+    { art: 'memory-03.svg', title: 'حضنك بعد يوم طويل',     text: 'أول ما نرجع، كل التعب كان بيروح.' },
+    { art: 'memory-04.svg', title: 'حكايات زمان',           text: 'ضحكة أمينة وهي بتحكيلنا عن أيام زمان.' },
+    { art: 'memory-05.svg', title: 'صوتك الصبح',            text: '«يلا اصحوا يا حبايبي، الفطار جاهز» — أحلى منبّه في الدنيا.' },
+    { art: 'memory-06.svg', title: 'شاي العصاري',           text: 'قعدة بسيطة معاكي بتساوي الدنيا كلها.' },
+    { art: 'memory-07.svg', title: 'إيدك على راسنا',        text: 'وإحنا تعبانين، كانت إيدك أحسن دوا.' },
+    { art: 'memory-08.svg', title: 'فرحتك بينا',            text: 'كل نجاح لينا يا أمينة، كانت فرحتك بيه أكبر من فرحتنا.' }
+  ],
+
+  audio: {
+    music: 'assets/audio/background-music.mp3', // replace with any mp3 you like
+    volume: 0.45,
+    startOnOpen: true,   // music starts (softly) when she taps «افتحي هديتك»
+    sfx: true            // gentle synthesized sound effects
+  },
+
+  candles: 5
+};
