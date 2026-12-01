@@ -273,4 +273,4 @@ html { scrollbar-width: thin; scrollbar-color: var(--gold) var(--wine-900); }
 .finale__title { font-family: var(--f-head); font-size: var(--fs-2xl); font-weight: 700; line-height: 1.4; color: var(--ivory); }
 .finale__text { font-weight: 300; font-size: var(--fs-md); max-width: 36rem; color: var(--champagne); }
 .finale__love { font-family: var(--f-script); font-weight: 700; font-size: clamp(2.6rem, 1.6rem + 6vw, 6.5rem); line-height: 1.6; margin-block: var(--sp-2); filter: drop-shadow(0 0 30px rgba(226,196,138,.4)); }
-.finale__credit { font-size: var(--fs-xs); opacity: .5; margin-top: var(--sp-4); }
+.finale__credit { font-family: var(--f-head); font-weight: 600; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); color: var(--champagne); margin-top: var(--sp-4); }
