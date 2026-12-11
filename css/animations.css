@@ -1,0 +1,66 @@
+/* =========================================================
+   animations.css — small, always-on CSS loops
+   (scroll-driven & story animations live in js/animations.js)
+   ========================================================= */
+
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  45%  { transform: scaleY(1); transform-origin: top; }
+  55%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes shine {
+  0%, 60% { transform: translateX(120%); }
+  100%    { transform: translateX(-120%); }
+}
+@keyframes nudge {
+  0%, 100% { transform: scaleX(.4); }
+  50%      { transform: scaleX(1); }
+}
+@keyframes breathe {
+  0%, 100% { opacity: .45; }
+  50%      { opacity: 1; }
+}
+@keyframes flicker {
+  0%   { transform: scale(1, 1) skewX(0deg); }
+  25%  { transform: scale(.94, 1.06) skewX(2deg); }
+  50%  { transform: scale(1.04, .95) skewX(-2deg); }
+  75%  { transform: scale(.97, 1.04) skewX(1.5deg); }
+  100% { transform: scale(1.02, .98) skewX(-1deg); }
+}
+@keyframes glowPulse {
+  from { opacity: .75; transform: scale(.92); }
+  to   { opacity: 1;   transform: scale(1.08); }
+}
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes goldShift {
+  from { background-position: 0% 50%; }
+  to   { background-position: 200% 50%; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: .25; }
+  50%      { opacity: 1; }
+}
+
+.hero__name > span, .finale__love > span, .intro__name > span { animation: goldShift 7s linear infinite; }
+.arch__ring--2 { animation: breathe 5s ease-in-out infinite; }
+.arch__stars circle { animation: twinkle 3s ease-in-out infinite; }
+.arch__stars circle:nth-child(2n) { animation-delay: -1.2s; animation-duration: 4s; }
+.arch__stars circle:nth-child(3n) { animation-delay: -2.1s; }
+.bloom { transform-box: view-box; transform-origin: 150px 150px; animation: spinSlow 80s linear infinite; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .candle__flame, .candle__glow { animation: none !important; }
+}
+
+@keyframes eq {
+  0%, 100% { height: 4px; }
+  50%      { height: 16px; }
+}
